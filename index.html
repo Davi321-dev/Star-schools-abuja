@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Schools Abuja - Result Checker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a56db;
+            --secondary-color: #e53e3e;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --bg-color: #ffffff;
+            --card-bg: #f9fafb;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .dark-mode {
+            --primary-color: #3b82f6;
+            --secondary-color: #ef4444;
+            --accent-color: #f59e0b;
+            --text-color: #f9fafb;
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav {
+            background-color: var(--card-bg);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #7e22ce);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .mission-vision {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .mission-vision h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-vision h3 i {
+            color: var(--accent-color);
+        }
+
+        .login-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .login-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #1e40af;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .result-table th, .result-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .result-table tr:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .about-content, .login-section, .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-star"></i>
+                    <h1>Star Schools Abuja</h1>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-section="home">Home</a></li>
+                <li><a href="#" data-section="about">About</a></li>
+                <li><a href="#" data-section="teacher-login">Teacher Login</a></li>
+                <li><a href="#" data-section="parent-login">Parent Login</a></li>
+                <li><a href="#" data-section="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Welcome to Star Schools Abuja</h2>
+            <p>Leading stars to brighten their future through quality education</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <h2 class="section-title">Student Result Portal</h2>
+            <p>Welcome to the Star Schools Abuja result checking portal. Teachers can input student results and parents can check their ward's academic performance.</p>
+            
+            <div class="login-section">
+                <div class="login-card">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Teacher Portal</h3>
+                    <p>Access the teacher dashboard to input and manage student results.</p>
+                    <button class="btn" id="teacherLoginBtn">Teacher Login</button>
+                </div>
+                
+                <div class="login-card">
+                    <h3><i class="fas fa-user-friends"></i> Parent Portal</h3>
+                    <p>Check your ward's academic results and performance reports.</p>
+                    <button class="btn" id="parentLoginBtn">Parent Login</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section hidden">
+            <h2 class="section-title">About Star Schools Abuja</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Star Schools Abuja is a premier educational institution located at Building 6, Ebony Street, Kurudu, Abuja. We are committed to providing quality education that empowers students to achieve their full potential.</p>
+                    <p>Our dedicated faculty and modern facilities create an environment where students can thrive academically, socially, and emotionally.</p>
+                </div>
+                <div class="mission-vision">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>To lead stars to brighten their future through innovative teaching methods and holistic development.</p>
+                    
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>To achieve stardom in this era by nurturing students who excel academically and contribute positively to society.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Login Section -->
+        <section id="teacher-login" class="section hidden">
+            <h2 class="section-title">Teacher Login</h2>
+            <div class="login-card">
+                <form id="teacherLoginForm">
+                    <div class="form-group">
+                        <label for="teacherUsername">Username</label>
+                        <input type="text" id="teacherUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherPassword">Password (8 characters)</label>
+                        <input type="password" id="teacherPassword" minlength="8" maxlength="8" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+            </div>
+            
+            <!-- Teacher Dashboard (Hidden by default) -->
+            <div id="teacherDashboard" class="hidden">
+                <h3 class="section-title">Teacher Dashboard</h3>
+                <div class="login-card">
+                    <h4>Input Student Results</h4>
+                    <form id="resultForm">
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentClass">Class</label>
+                            <select id="studentClass" required>
+                                <option value="">Select Class</option>
+                                <option value="JSS1">JSS 1</option>
+                                <option value="JSS2">JSS 2</option>
+                                <option value="JSS3">JSS 3</option>
+                                <option value="SS1">SS 1</option>
+                                <option value="SS2">SS 2</option>
+                                <option value="SS3">SS 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="text" id="studentId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="caScore">Continuous Assessment (C.A)</label>
+                            <input type="number" id="caScore" min="0" max="30" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="testScore">Test Score</label>
+                            <input type="number" id="testScore" min="0" max="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="examScore">Exam Score</label>
+                            <input type="number" id="examScore" min="0" max="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="effectiveScore">Effective Score</label>
+                            <input type="number" id="effectiveScore" min="0" max="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cognitiveScore">Cognitive Score</label>
+                            <input type="number" id="cognitiveScore" min="0" max="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherRemark">Teacher's Remark</label>
+                            <input type="text" id="teacherRemark" required>
+                        </div>
+                        <button type="submit" class="btn">Submit Result</button>
+                    </form>
+                </div>
+                
+                <div class="login-card">
+                    <h4>Recent Results</h4>
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>C.A</th>
+                                <th>Test</th>
+                                <th>Exam</th>
+                                <th>Total</th>
+                                <th>Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Login Section -->
+        <section id="parent-login" class="section hidden">
+            <h2 class="section-title">Parent Login</h2>
+            <div class="login-card">
+                <form id="parentLoginForm">
+                    <div class="form-group">
+                        <label for="parentUsername">Username</label>
+                        <input type="text" id="parentUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="parentPassword">Password (8 characters)</label>
+                        <input type="password" id="parentPassword" minlength="8" maxlength="8" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+            </div>
+            
+            <!-- Parent Dashboard (Hidden by default) -->
+            <div id="parentDashboard" class="hidden">
+                <h3 class="section-title">Parent Dashboard</h3>
+                <div class="login-card">
+                    <h4>Search for Your Ward's Result</h4>
+                    <form id="searchResultForm">
+                        <div class="form-group">
+                            <label for="wardName">Ward's Name</label>
+                            <input type="text" id="wardName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="wardId">Ward's Student ID</label>
+                            <input type="text" id="wardId" required>
+                        </div>
+                        <button type="submit" class="btn">Search Result</button>
+                    </form>
+                </div>
+                
+                <div id="wardResult" class="login-card hidden">
+                    <h4>Student Result</h4>
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>C.A</th>
+                                <th>Test</th>
+                                <th>Exam</th>
+                                <th>Total</th>
+                                <th>Grade</th>
+                                <th>Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wardResultTableBody">
+                            <!-- Ward's results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section hidden">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="login-card">
+                <h3>Star Schools Abuja</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Building 6, Ebony Street, Kurudu, Abuja</p>
+                <p><i class="fas fa-phone"></i> +234 801 234 5678</p>
+                <p><i class="fas fa-envelope"></i> info@starschoolsabuja.edu.ng</p>
+                <p><i class="fas fa-clock"></i> Monday - Friday: 8:00 AM - 4:00 PM</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Star Schools Abuja</h3>
+                    <p>Leading stars to brighten their future through quality education and holistic development.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-section="home">Home</a></li>
+                        <li><a href="#" data-section="about">About Us</a></li>
+                        <li><a href="#" data-section="teacher-login">Teacher Portal</a></li>
+                        <li><a href="#" data-section="parent-login">Parent Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Star Schools Abuja. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // Navigation
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('main section, #home');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetSection = link.getAttribute('data-section');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show target section, hide others
+                sections.forEach(section => {
+                    if (section.id === targetSection) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Teacher Login
+        const teacherLoginForm = document.getElementById('teacherLoginForm');
+        const teacherDashboard = document.getElementById('teacherDashboard');
+        
+        teacherLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('teacherUsername').value;
+            const password = document.getElementById('teacherPassword').value;
+            
+            if (password.length === 8) {
+                // In a real application, you would verify credentials with a server
+                teacherLoginForm.classList.add('hidden');
+                teacherDashboard.classList.remove('hidden');
+            } else {
+                alert('Password must be exactly 8 characters long.');
+            }
+        });
+
+        // Parent Login
+        const parentLoginForm = document.getElementById('parentLoginForm');
+        const parentDashboard = document.getElementById('parentDashboard');
+        
+        parentLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('parentUsername').value;
+            const password = document.getElementById('parentPassword').value;
+            
+            if (password.length === 8) {
+                // In a real application, you would verify credentials with a server
+                parentLoginForm.classList.add('hidden');
+                parentDashboard.classList.remove('hidden');
+            } else {
+                alert('Password must be exactly 8 characters long.');
+            }
+        });
+
+        // Teacher Login Button
+        document.getElementById('teacherLoginBtn').addEventListener('click', () => {
+            navLinks.forEach(navLink => navLink.classList.remove('active'));
+            document.querySelector('[data-section="teacher-login"]').classList.add('active');
+            
+            sections.forEach(section => {
+                if (section.id === 'teacher-login') {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        });
+
+        // Parent Login Button
+        document.getElementById('parentLoginBtn').addEventListener('click', () => {
+            navLinks.forEach(navLink => navLink.classList.remove('active'));
+            document.querySelector('[data-section="parent-login"]').classList.add('active');
+            
+            sections.forEach(section => {
+                if (section.id === 'parent-login') {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        });
+
+        // Result Form Submission
+        const resultForm = document.getElementById('resultForm');
+        const resultsTableBody = document.getElementById('resultsTableBody');
+        
+        resultForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const studentName = document.getElementById('studentName').value;
+            const studentClass = document.getElementById('studentClass').value;
+            const studentId = document.getElementById('studentId').value;
+            const caScore = parseInt(document.getElementById('caScore').value);
+            const testScore = parseInt(document.getElementById('testScore').value);
+            const examScore = parseInt(document.getElementById('examScore').value);
+            const effectiveScore = parseInt(document.getElementById('effectiveScore').value);
+            const cognitiveScore = parseInt(document.getElementById('cognitiveScore').value);
+            const teacherRemark = document.getElementById('teacherRemark').value;
+            
+            const totalScore = caScore + testScore + examScore + effectiveScore + cognitiveScore;
+            
+            // Add result to table
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${studentName}</td>
+                <td>${studentClass}</td>
+                <td>${caScore}</td>
+                <td>${testScore}</td>
+                <td>${examScore}</td>
+                <td>${totalScore}</td>
+                <td>${teacherRemark}</td>
+            `;
+            resultsTableBody.appendChild(newRow);
+            
+            // Clear form
+            resultForm.reset();
+            
+            alert('Result submitted successfully!');
+        });
+
+        // Search Result Form
+        const searchResultForm = document.getElementById('searchResultForm');
+        const wardResult = document.getElementById('wardResult');
+        const wardResultTableBody = document.getElementById('wardResultTableBody');
+        
+        // Sample data for demonstration
+        const sampleResults = [
+            { subject: 'Mathematics', ca: 25, test: 18, exam: 42, total: 85, grade: 'A', remark: 'Excellent' },
+            { subject: 'English', ca: 22, test: 16, exam: 38, total: 76, grade: 'B', remark: 'Very Good' },
+            { subject: 'Physics', ca: 20, test: 15, exam: 35, total: 70, grade: 'B', remark: 'Good' },
+            { subject: 'Chemistry', ca: 18, test: 14, exam: 32, total: 64, grade: 'C', remark: 'Fair' },
+            { subject: 'Biology', ca: 24, test: 17, exam: 40, total: 81, grade: 'A', remark: 'Excellent' }
+        ];
+        
+        searchResultForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const wardName = document.getElementById('wardName').value;
+            const wardId = document.getElementById('wardId').value;
+            
+            // In a real application, you would fetch results from a server
+            // For demonstration, we'll use sample data
+            
+            // Clear previous results
+            wardResultTableBody.innerHTML = '';
+            
+            // Add sample results to table
+            sampleResults.forEach(result => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${result.subject}</td>
+                    <td>${result.ca}</td>
+                    <td>${result.test}</td>
+                    <td>${result.exam}</td>
+                    <td>${result.total}</td>
+                    <td>${result.grade}</td>
+                    <td>${result.remark}</td>
+                `;
+                wardResultTableBody.appendChild(newRow);
+            });
+            
+            // Show results
+            wardResult.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
